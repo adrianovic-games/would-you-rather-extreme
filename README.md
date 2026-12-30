@@ -24,7 +24,7 @@ Builds run in the cloud with GitHub Actions (`.github/workflows/android-build.ym
 
 Every push to `main` that builds successfully publishes the newest test APK here:
 
-**https://github.com/adrianwethli/would-you-rather-extreme/releases/download/test-latest/WouldYouRatherExtreme-test.apk**
+**https://github.com/adrianovic-games/would-you-rather-extreme/releases/download/test-latest/WouldYouRatherExtreme-test.apk**
 
 1. Open that link in the phone's browser (if the repository is private, log in to GitHub in the browser first).
 2. Tap the downloaded file. Android asks once to allow installing from this source; allow it.
