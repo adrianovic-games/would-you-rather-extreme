@@ -11,8 +11,8 @@ class FreePackFileTest {
     private val pack = QuestionPackParser.parse(TestAssets.read("free_pack.json"))
 
     @Test
-    fun hasExactlyFiftyQuestions() {
-        assertEquals(50, pack.questions.size)
+    fun hasExactlyTenQuestions() {
+        assertEquals(10, pack.questions.size)
     }
 
     @Test
@@ -22,8 +22,8 @@ class FreePackFileTest {
     }
 
     @Test
-    fun idsAreNumberedFromOneToFifty() {
-        val expected = (1..50).map { "free-%03d".format(it) }
+    fun idsAreNumberedFromOneToTen() {
+        val expected = (1..10).map { "free-%03d".format(it) }
         assertEquals(expected, pack.questions.map { it.id })
     }
 

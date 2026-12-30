@@ -17,7 +17,9 @@ class ProgressStore(context: Context) {
     private val prefs = context.getSharedPreferences("progress", Context.MODE_PRIVATE)
 
     /** The saved round, rebuilt with today's questions; null if nothing was saved yet. */
-    fun load(pool: List<Question>): GameSession? {
+    fun load(pool: List<Question>, fixedCount: Int): GameSession? {
+        // Progress saved by an older version of the app (different question set) is not reused.
+        if (prefs.getInt(KEY_VERSION, 1) != SAVE_VERSION) return null
         val ids = prefs.getString(KEY_ORDER, null)
             ?.split(SEPARATOR)
             ?.filter { it.isNotBlank() }
@@ -28,6 +30,7 @@ class ProgressStore(context: Context) {
             savedIndex = prefs.getInt(KEY_INDEX, 0),
             savedFinished = prefs.getBoolean(KEY_FINISHED, false),
             pool = pool,
+            fixedCount = fixedCount,
         )
     }
 
@@ -36,6 +39,7 @@ class ProgressStore(context: Context) {
             putString(KEY_ORDER, session.questions.joinToString(SEPARATOR) { it.id })
             putInt(KEY_INDEX, session.index)
             putBoolean(KEY_FINISHED, session.finished)
+            putInt(KEY_VERSION, SAVE_VERSION)
         }
     }
 
@@ -49,5 +53,9 @@ class ProgressStore(context: Context) {
         const val KEY_FINISHED = "finished"
         const val KEY_PREMIUM = "premium_unlocked"
         const val SEPARATOR = ","
+        const val KEY_VERSION = "save_version"
+
+        /** Raise this when the question set changes so much that old saved rounds make no sense. */
+        const val SAVE_VERSION = 2
     }
 }

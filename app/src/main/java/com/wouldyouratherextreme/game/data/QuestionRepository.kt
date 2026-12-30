@@ -9,7 +9,7 @@ import com.wouldyouratherextreme.game.domain.QuestionPack
  * so the game works fully offline.
  *
  * - `free_pack.json` is the free pack.
- * - Every file named `premium_pack_*.json` is a premium pack. To add another 50 questions later,
+ * - Every file named `premium_pack_*.json` is a premium pack. To add more questions later,
  *   just add a new file such as `premium_pack_02.json`; the app finds it automatically.
  */
 class QuestionRepository(private val assets: AssetManager) {

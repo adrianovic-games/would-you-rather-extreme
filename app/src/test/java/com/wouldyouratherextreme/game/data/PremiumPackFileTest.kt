@@ -10,8 +10,8 @@ class PremiumPackFileTest {
     private val pack = QuestionPackParser.parse(TestAssets.read("premium_pack_01.json"))
 
     @Test
-    fun hasExactlyFiftyQuestions() {
-        assertEquals(50, pack.questions.size)
+    fun hasExactlyNinetyQuestions() {
+        assertEquals(90, pack.questions.size)
     }
 
     @Test
@@ -21,8 +21,8 @@ class PremiumPackFileTest {
     }
 
     @Test
-    fun idsAreNumberedFromOneToFifty() {
-        val expected = (1..50).map { "premium1-%03d".format(it) }
+    fun idsAreNumberedFromOneToNinety() {
+        val expected = (1..90).map { "premium1-%03d".format(it) }
         assertEquals(expected, pack.questions.map { it.id })
     }
 

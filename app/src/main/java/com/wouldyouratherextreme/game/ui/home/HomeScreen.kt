@@ -205,7 +205,7 @@ private fun PremiumCard(unlocked: Boolean, onClick: () -> Unit, modifier: Modifi
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = "50 extra questions, with more packs to come. One-time unlock, no subscription, no ads.",
+                text = "90 extra questions, with more packs to come. One-time unlock, no subscription, no ads.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -223,7 +223,7 @@ private fun PremiumCard(unlocked: Boolean, onClick: () -> Unit, modifier: Modifi
 @Composable
 private fun HomeScreenPreview() {
     WouldYouRatherExtremeTheme {
-        HomeScreen(onContinue = {}, onNewGame = {}, onPremium = {}, continueAt = 23, total = 50)
+        HomeScreen(onContinue = {}, onNewGame = {}, onPremium = {}, continueAt = 7, total = 10)
     }
 }
 

@@ -134,6 +134,6 @@ fun FinishedScreen(
 @Composable
 private fun FinishedScreenPreview() {
     WouldYouRatherExtremeTheme {
-        FinishedScreen(total = 50, showPremiumOffer = true, onReshuffle = {}, onPremium = {}, onHome = {})
+        FinishedScreen(total = 10, showPremiumOffer = true, onReshuffle = {}, onPremium = {}, onHome = {})
     }
 }

@@ -3,8 +3,10 @@ package com.wouldyouratherextreme.game.domain
 import kotlin.random.Random
 
 /**
- * The state of one round on the shared phone: the shuffled list of questions,
+ * The state of one round on the shared phone: the list of questions,
  * which one is showing, which answer the group has picked, and whether the round is over.
+ * The first [fixedCount] questions (the free openers) always stay in the same order at the start;
+ * only the questions after them are shuffled.
  * It is a plain Kotlin class with no Android code, so it is easy to test.
  */
 data class GameSession(
@@ -13,10 +15,13 @@ data class GameSession(
     val choice: Choice? = null,
     /** True once the group has gone through the last question. */
     val finished: Boolean = false,
+    /** How many questions at the start keep a fixed order (the free openers). */
+    val fixedCount: Int = 0,
 ) {
     init {
         require(questions.isNotEmpty()) { "A game needs at least one question." }
         require(index in questions.indices) { "Question index $index is out of range." }
+        require(fixedCount in 0..questions.size) { "fixedCount $fixedCount is out of range." }
     }
 
     val current: Question get() = questions[index]
@@ -52,18 +57,27 @@ data class GameSession(
      * questions were added, the round continues straight with the first new question.
      */
     fun withPool(pool: List<Question>, random: Random = Random.Default): GameSession =
-        resume(questions.map { it.id }, index, finished, pool, random)
+        resume(questions.map { it.id }, index, finished, pool, random, fixedCount)
 
-    /** Starts a new round with the same questions in a new random order. */
+    /**
+     * Starts a new round with the same questions: the fixed openers first, again in their order,
+     * then all other questions in a new random order.
+     */
     fun reshuffled(random: Random = Random.Default): GameSession {
+        if (fixedCount > 0) return shuffled(questions, random, fixedCount)
         val fresh = shuffleAvoidingStart(questions, avoidFirst = questions.last(), random = random)
         return GameSession(fresh)
     }
 
     companion object {
-        /** A brand-new round: all questions from [pool] in a random order. */
-        fun shuffled(pool: List<Question>, random: Random = Random.Default): GameSession =
-            GameSession(pool.shuffled(random))
+        /**
+         * A brand-new round: the first [fixedCount] questions of [pool] stay at the start in their order,
+         * all others follow in a random order.
+         */
+        fun shuffled(pool: List<Question>, random: Random = Random.Default, fixedCount: Int = 0): GameSession {
+            val fixed = fixedCount.coerceIn(0, pool.size)
+            return GameSession(pool.take(fixed) + pool.drop(fixed).shuffled(random), fixedCount = fixed)
+        }
 
         /**
          * Rebuilds a saved round (from the phone's storage) using the questions in [pool].
@@ -77,17 +91,18 @@ data class GameSession(
             savedFinished: Boolean,
             pool: List<Question>,
             random: Random = Random.Default,
+            fixedCount: Int = 0,
         ): GameSession {
             val byId = pool.associateBy { it.id }
             val kept = savedIds.distinct().mapNotNull { byId[it] }
-            if (kept.isEmpty()) return shuffled(pool, random)
+            if (kept.isEmpty()) return shuffled(pool, random, fixedCount)
             val keptIds = kept.map { it.id }.toSet()
             val added = pool.filter { it.id !in keptIds }.shuffled(random)
             val all = kept + added
             return when {
-                savedFinished && added.isNotEmpty() -> GameSession(all, index = kept.size)
-                savedFinished -> GameSession(all, index = all.lastIndex, finished = true)
-                else -> GameSession(all, index = savedIndex.coerceIn(kept.indices))
+                savedFinished && added.isNotEmpty() -> GameSession(all, index = kept.size, fixedCount = fixedCount)
+                savedFinished -> GameSession(all, index = all.lastIndex, finished = true, fixedCount = fixedCount)
+                else -> GameSession(all, index = savedIndex.coerceIn(kept.indices), fixedCount = fixedCount)
             }
         }
 

@@ -162,7 +162,7 @@ private fun IncludedCard(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurface,
             )
             listOf(
-                "50 more insane questions",
+                "90 more insane questions",
                 "New packs planned for the future",
                 "One-time purchase, no subscription",
                 "No ads, works fully offline",

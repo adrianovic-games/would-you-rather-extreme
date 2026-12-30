@@ -49,10 +49,12 @@ fun WouldYouRatherExtremeApp(
     var premiumUnlocked by rememberSaveable { mutableStateOf(progress.premiumUnlocked) }
 
     val questions = library.playable(premiumUnlocked)
-    // Continue the round saved on this phone; the very first time, start a fresh random order.
-    val sessionSaver = remember(questions) { gameSessionSaver(questions) }
+    // The free questions are the openers: every game starts with them, always in the same order.
+    val fixedCount = library.free.size
+    // Continue the round saved on this phone; the very first time, start a fresh round.
+    val sessionSaver = remember(questions) { gameSessionSaver(questions, fixedCount) }
     var session by rememberSaveable(stateSaver = sessionSaver) {
-        mutableStateOf(progress.load(questions) ?: GameSession.shuffled(questions))
+        mutableStateOf(progress.load(questions, fixedCount) ?: GameSession.shuffled(questions, fixedCount = fixedCount))
     }
     // Every change (next, back, new round) is saved right away.
     LaunchedEffect(session) { progress.save(session) }
@@ -61,7 +63,7 @@ fun WouldYouRatherExtremeApp(
         premiumUnlocked = true
         progress.premiumUnlocked = true
         // Keep the round going: the new questions are added at the end, so a group that already
-        // finished the free questions continues directly with question 51.
+        // finished the free questions continues directly with question 11.
         session = session.withPool(library.playable(true))
     }
 
@@ -123,7 +125,7 @@ private const val SAVED_HEADER_SIZE = 3
  * Keeps the shuffled order, the current question, the pick and the finished state
  * when the phone is rotated. If anything looks wrong, it quietly starts a fresh shuffled round.
  */
-private fun gameSessionSaver(pool: List<Question>): Saver<GameSession, Any> = listSaver<GameSession, Any>(
+private fun gameSessionSaver(pool: List<Question>, fixedCount: Int): Saver<GameSession, Any> = listSaver<GameSession, Any>(
     save = { session ->
         listOf<Any>(
             session.index,
@@ -135,13 +137,14 @@ private fun gameSessionSaver(pool: List<Question>): Saver<GameSession, Any> = li
         val byId = pool.associateBy { it.id }
         val ordered = saved.drop(SAVED_HEADER_SIZE).mapNotNull { byId[it as? String] }
         if (ordered.size != pool.size) {
-            GameSession.shuffled(pool)
+            GameSession.shuffled(pool, fixedCount = fixedCount)
         } else {
             GameSession(
                 questions = ordered,
                 index = (saved[0] as Int).coerceIn(ordered.indices),
                 choice = Choice.entries.getOrNull(saved[1] as Int),
                 finished = saved[2] == 1,
+                fixedCount = fixedCount,
             )
         }
     },

@@ -172,4 +172,36 @@ class GameSessionTest {
         assertEquals(listOf("1", "2", "3", "4"), session.questions.map { it.id })
         assertEquals("2", session.current.id)
     }
+
+    @Test
+    fun fixedOpenersStayFirstAndTheRestIsShuffled() {
+        val many = (1..30).map { question(it.toString()) }
+        val orders = (1..5).map { seed ->
+            GameSession.shuffled(many, Random(seed), fixedCount = 3).questions.map { it.id }
+        }
+        orders.forEach { assertEquals(listOf("1", "2", "3"), it.take(3)) }
+        assertTrue(orders.map { it.drop(3) }.toSet().size > 1)
+    }
+
+    @Test
+    fun reshuffledKeepsTheOpenersFirst() {
+        val many = (1..30).map { question(it.toString()) }
+        val session = GameSession.shuffled(many, Random(1), fixedCount = 3)
+        val again = session.reshuffled(Random(2))
+        assertEquals(listOf("1", "2", "3"), again.questions.take(3).map { it.id })
+        assertEquals(3, again.fixedCount)
+    }
+
+    @Test
+    fun unlockingAfterTheOpenersContinuesWithTheFirstNewQuestion() {
+        val openers = (1..3).map { question("free$it") }
+        val paid = (1..5).map { question("paid$it") }
+        val finished = GameSession.shuffled(openers, fixedCount = 3).next().next().next()
+        assertTrue(finished.finished)
+        val unlocked = finished.withPool(openers + paid, Random(3))
+        assertFalse(unlocked.finished)
+        assertEquals(3, unlocked.index)
+        assertTrue(unlocked.current.id.startsWith("paid"))
+        assertEquals(listOf("free1", "free2", "free3"), unlocked.questions.take(3).map { it.id })
+    }
 }

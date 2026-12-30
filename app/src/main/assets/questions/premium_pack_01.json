@@ -4,256 +4,460 @@
   "questions": [
     {
       "id": "premium1-001",
-      "optionA": "Lose your sense of taste",
-      "optionB": "Lose your sense of smell"
+      "optionA": "Have toes instead of fingers",
+      "optionB": "Have fingers instead of toes"
     },
     {
       "id": "premium1-002",
+      "optionA": "Kill Hitler and save millions of innocent lives, at the risk of never being born because history changes",
+      "optionB": "Keep living your comfy, meaningless life"
+    },
+    {
+      "id": "premium1-003",
+      "optionA": "Have stiff, straight legs without knees",
+      "optionB": "Have stiff, straight arms without elbows"
+    },
+    {
+      "id": "premium1-004",
+      "optionA": "Forget all your memories with your friends",
+      "optionB": "Have your friends forget all their memories with you"
+    },
+    {
+      "id": "premium1-005",
+      "optionA": "Always have silent farts that smell like rotten eggs",
+      "optionB": "Always have trumpet-loud farts that smell like roses"
+    },
+    {
+      "id": "premium1-006",
+      "optionA": "Shit your pants once a month",
+      "optionB": "Puke on your boss once a year"
+    },
+    {
+      "id": "premium1-007",
+      "optionA": "Sweat mayonnaise",
+      "optionB": "Cry ketchup"
+    },
+    {
+      "id": "premium1-008",
+      "optionA": "Drink a shot of your best friend's pee",
+      "optionB": "Drink a glass of your own sweat"
+    },
+    {
+      "id": "premium1-009",
+      "optionA": "Have no genitals and pee through your index finger",
+      "optionB": "Have a voice that sounds like a chipmunk"
+    },
+    {
+      "id": "premium1-010",
+      "optionA": "Say \"daddy\" after every sentence",
+      "optionB": "Call everyone \"my sexy little potato\""
+    },
+    {
+      "id": "premium1-011",
+      "optionA": "Only be able to giggle during sex instead of talking",
+      "optionB": "Only be able to shout \"Faster, mein Führer!\" during sex"
+    },
+    {
+      "id": "premium1-012",
+      "optionA": "Get violent diarrhea during every job interview",
+      "optionB": "Get violent diarrhea during your wedding vows"
+    },
+    {
+      "id": "premium1-013",
+      "optionA": "Lose your eyesight",
+      "optionB": "Lose your hearing"
+    },
+    {
+      "id": "premium1-014",
+      "optionA": "Suddenly lick a stranger's nose on the tram",
+      "optionB": "Have a stranger suddenly lick your nose on the tram"
+    },
+    {
+      "id": "premium1-015",
+      "optionA": "Work naked in the office for one day",
+      "optionB": "Wear a clown costume to work for a year"
+    },
+    {
+      "id": "premium1-016",
+      "optionA": "Make goat noises every time you climax",
+      "optionB": "Wet yourself every time you sneeze"
+    },
+    {
+      "id": "premium1-017",
+      "optionA": "Greet everyone you meet by sniffing their butt like a dog",
+      "optionB": "Greet everyone you meet by licking their face"
+    },
+    {
+      "id": "premium1-018",
+      "optionA": "Have no eyebrows",
+      "optionB": "Have no nipples"
+    },
+    {
+      "id": "premium1-019",
+      "optionA": "Only ever have sex in total darkness",
+      "optionB": "Only ever have sex while wearing your favorite sneakers"
+    },
+    {
+      "id": "premium1-020",
+      "intro": "It's 1850, the peak of slavery in a southern US state.",
+      "optionA": "Be a slave owner with no friends",
+      "optionB": "Be a slave with lots of friends who suffers everything slavery brings"
+    },
+    {
+      "id": "premium1-021",
+      "optionA": "Fight in the trenches of World War I for 4 years with a 60% chance of survival",
+      "optionB": "Fight one person to the death with your bare hands with a 50% chance of survival"
+    },
+    {
+      "id": "premium1-022",
+      "optionA": "Eat a raw onion like an apple in front of your crush or partner without explaining why",
+      "optionB": "Make out with someone who just ate a raw onion"
+    },
+    {
+      "id": "premium1-023",
+      "optionA": "Have ears that turn bright red whenever you're horny",
+      "optionB": "Have a face that gets wet every time you lie"
+    },
+    {
+      "id": "premium1-024",
+      "optionA": "Feel horrible pain whenever water touches your skin",
+      "optionB": "Feel horrible pain whenever sunlight touches your skin"
+    },
+    {
+      "id": "premium1-025",
+      "optionA": "Have one fart a day that lasts 10 minutes",
+      "optionB": "Have a tiny squeaky fart every 3 minutes"
+    },
+    {
+      "id": "premium1-026",
+      "optionA": "Have teeth that grow back every night but fall out at lunch",
+      "optionB": "Have toenails that grow 10 cm a day"
+    },
+    {
+      "id": "premium1-027",
+      "optionA": "Sing everything you say, with no way to speak normally",
+      "optionB": "Dance everywhere you go, with no way to walk normally"
+    },
+    {
+      "id": "premium1-028",
+      "optionA": "Have permanent hiccups for the rest of your life",
+      "optionB": "Have tinnitus for the rest of your life"
+    },
+    {
+      "id": "premium1-029",
+      "optionA": "Know the exact date of your death",
+      "optionB": "Know the exact way you'll die"
+    },
+    {
+      "id": "premium1-030",
+      "optionA": "Give up your phone forever",
+      "optionB": "Give up sex forever"
+    },
+    {
+      "id": "premium1-031",
+      "optionA": "Have your thoughts appear as a speech bubble above your head",
+      "optionB": "See everyone's thoughts about you"
+    },
+    {
+      "id": "premium1-032",
+      "optionA": "Moan dramatically every time you eat something tasty",
+      "optionB": "Cry every time you hear something cute"
+    },
+    {
+      "id": "premium1-033",
+      "optionA": "Live the next 20 years in the body of a 25-year-old",
+      "optionB": "Live the next 200 years in the body of an 80-year-old"
+    },
+    {
+      "id": "premium1-034",
+      "optionA": "Never be able to leave your town",
+      "optionB": "Be forced to live on another continent"
+    },
+    {
+      "id": "premium1-035",
+      "optionA": "Eat a live cockroach",
+      "optionB": "Eat a cooked rat that might carry diseases"
+    },
+    {
+      "id": "premium1-036",
+      "optionA": "Be financially independent and never need to work again",
+      "optionB": "Be able to teleport anywhere in the world at any time"
+    },
+    {
+      "id": "premium1-037",
+      "optionA": "Speak every language in the world but be a total asshole to everyone",
+      "optionB": "Barely be able to speak your own mother tongue but be a kind person"
+    },
+    {
+      "id": "premium1-038",
+      "optionA": "Sacrifice yourself to save 100 strangers",
+      "optionB": "Let the 100 strangers die while everyone knows it was your choice"
+    },
+    {
+      "id": "premium1-039",
+      "optionA": "Fall asleep every time you're nervous",
+      "optionB": "Laugh uncontrollably every time someone tells you something sad"
+    },
+    {
+      "id": "premium1-040",
+      "optionA": "Go to prison for 5 years for something you didn't do",
+      "optionB": "Let your best friend go to prison instead while everyone knows you made that choice"
+    },
+    {
+      "id": "premium1-041",
+      "optionA": "Have a partner who's hot but boring",
+      "optionB": "Have a partner who's ugly but hilarious"
+    },
+    {
+      "id": "premium1-042",
+      "optionA": "Have a dog's body with your own face",
+      "optionB": "Have a dog's face with your own body"
+    },
+    {
+      "id": "premium1-043",
       "optionA": "Read minds but never be able to turn it off",
       "optionB": "See the future but never be able to change it"
     },
     {
-      "id": "premium1-003",
-      "optionA": "Have burps that sound like a barking dog",
-      "optionB": "Have sneezes that sound like an orgasm"
-    },
-    {
-      "id": "premium1-004",
+      "id": "premium1-044",
       "optionA": "Chew aluminum foil for an hour",
       "optionB": "Listen to nails on a chalkboard for an hour"
     },
     {
-      "id": "premium1-005",
+      "id": "premium1-045",
       "optionA": "Go on a date with your parents watching from the next table",
       "optionB": "Go on a date with your ex as the waiter"
     },
     {
-      "id": "premium1-006",
+      "id": "premium1-046",
       "optionA": "Give up cheese forever",
       "optionB": "Give up chocolate forever"
     },
     {
-      "id": "premium1-007",
+      "id": "premium1-047",
       "optionA": "Torture an innocent person for one hour until they die to save 10 strangers",
-      "optionB": "Let the 10 die"
+      "optionB": "Let the 10 strangers die"
     },
     {
-      "id": "premium1-008",
+      "id": "premium1-048",
       "optionA": "Wear wet socks forever",
-      "optionB": "Have a pebble in your shoe forever"
+      "optionB": "Lose 2 fingers"
     },
     {
-      "id": "premium1-009",
+      "id": "premium1-049",
       "optionA": "Never use a toilet again and only go in nature",
       "optionB": "Share your toilet with 50 strangers who can walk in anytime through a door from their own flats"
     },
     {
-      "id": "premium1-010",
+      "id": "premium1-050",
       "optionA": "Always be 15 minutes late",
       "optionB": "Always be 1 hour early"
     },
     {
-      "id": "premium1-011",
+      "id": "premium1-051",
       "optionA": "Have your ex as your new boss",
-      "optionB": "Have your ex as your new neighbor"
+      "optionB": "Have your ex as your new next-door neighbor"
     },
     {
-      "id": "premium1-012",
-      "optionA": "Fart every time you laugh",
-      "optionB": "Laugh every time you fart"
-    },
-    {
-      "id": "premium1-013",
+      "id": "premium1-052",
       "optionA": "Be stranded on an island alone",
       "optionB": "Be stranded on an island with your most annoying coworker"
     },
     {
-      "id": "premium1-014",
+      "id": "premium1-053",
       "optionA": "Sleep once with the ugliest person in the world for 1 million",
       "optionB": "Say no"
     },
     {
-      "id": "premium1-015",
+      "id": "premium1-054",
       "optionA": "Have your genitals swap places with your armpit",
       "optionB": "Have your genitals swap places with your knee"
     },
     {
-      "id": "premium1-016",
+      "id": "premium1-055",
       "optionA": "Cut off your own finger for 500k",
       "optionB": "Have a doctor cut off your finger for 100k"
     },
     {
-      "id": "premium1-017",
-      "optionA": "Land in the first boat on Omaha Beach on D-Day",
-      "optionB": "Spend the winter of 1942 in Stalingrad"
-    },
-    {
-      "id": "premium1-018",
-      "optionA": "Live as a medieval peasant during the plague",
-      "optionB": "Live as a pirate with scurvy"
-    },
-    {
-      "id": "premium1-019",
+      "id": "premium1-056",
       "optionA": "Eat your own vomit",
       "optionB": "Eat a salad that someone else chewed and spat out"
     },
     {
-      "id": "premium1-020",
+      "id": "premium1-057",
       "optionA": "Become a billionaire, but every time you spend money, even on something small, a stranger loses a week of their life",
       "optionB": "Stay normal"
     },
     {
-      "id": "premium1-021",
+      "id": "premium1-058",
       "optionA": "Never have an orgasm again",
-      "optionB": "Have one every time someone says hello"
+      "optionB": "Have an orgasm every time someone says \"hello,\" \"hi\" or anything similar"
     },
     {
-      "id": "premium1-022",
+      "id": "premium1-059",
       "intro": "You're the judge.",
-      "optionA": "Sentence an innocent man to death to stop a riot that will kill 50 people",
+      "optionA": "Sentence an innocent man to death to stop a riot that will kill 10 people",
       "optionB": "Let the riot happen"
     },
     {
-      "id": "premium1-023",
-      "optionA": "Drink a liter of water from a public swimming pool",
-      "optionB": "Drink a cup of water from a festival porta-potty"
-    },
-    {
-      "id": "premium1-024",
+      "id": "premium1-060",
       "optionA": "Get pooped on by a pigeon every day",
       "optionB": "Step in dog poop every day"
     },
     {
-      "id": "premium1-025",
+      "id": "premium1-061",
       "optionA": "Wake up next to a very ugly naked stranger with no memory of last night",
-      "optionB": "Wake up in a bathtub missing a kidney"
+      "optionB": "Wake up in a forest with pain everywhere and no memory"
     },
     {
-      "id": "premium1-026",
+      "id": "premium1-062",
       "optionA": "Donate one of your kidneys to a stranger",
       "optionB": "Let that stranger die and never tell anyone"
     },
     {
-      "id": "premium1-027",
+      "id": "premium1-063",
       "optionA": "Swallow a live goldfish",
       "optionB": "Swallow a spoonful of hair from the shower drain"
     },
     {
-      "id": "premium1-028",
-      "optionA": "Have nipples that leak milk when you're hungry",
-      "optionB": "Have a nose that runs when you're horny"
-    },
-    {
-      "id": "premium1-029",
+      "id": "premium1-064",
       "optionA": "Spend 24 hours in a room full of non-poisonous spiders",
       "optionB": "Spend 24 hours buried alive in a coffin with just barely enough air to survive"
     },
     {
-      "id": "premium1-030",
+      "id": "premium1-065",
       "optionA": "Have the worst hangover of your life every Monday",
       "optionB": "Never be able to drink alcohol again"
     },
     {
-      "id": "premium1-031",
+      "id": "premium1-066",
       "optionA": "Go to heaven while everyone you love goes to hell",
       "optionB": "Go to hell together with all of them"
     },
     {
-      "id": "premium1-032",
-      "optionA": "Have explosive diarrhea on a crowded tram",
+      "id": "premium1-067",
+      "optionA": "Have explosive diarrhea at a wedding",
       "optionB": "Projectile vomit at a funeral"
     },
     {
-      "id": "premium1-033",
+      "id": "premium1-068",
       "intro": "The Titanic is sinking.",
       "optionA": "Push a mother out of the last seat in the lifeboat and take it yourself",
       "optionB": "Drown"
     },
     {
-      "id": "premium1-034",
-      "optionA": "Painfully poop exactly 1 kg every night at 3 a.m.",
+      "id": "premium1-069",
+      "optionA": "Painfully poop 1 kg every night at 3 a.m.",
       "optionB": "Have to pee every 20 minutes for the rest of your life"
     },
     {
-      "id": "premium1-035",
+      "id": "premium1-070",
       "optionA": "Get bitten by your own dog once a year",
       "optionB": "Have to bite a stranger on the bus once a year"
     },
     {
-      "id": "premium1-036",
+      "id": "premium1-071",
       "optionA": "Be operated on by a drunk surgeon",
       "optionB": "Perform an operation on someone yourself, sober, with only a YouTube tutorial"
     },
     {
-      "id": "premium1-037",
-      "optionA": "Be the only survivor of a plane crash",
-      "optionB": "Die with everyone else and be remembered as a hero"
+      "id": "premium1-072",
+      "optionA": "Be the only survivor of a plane crash because you took the only parachute",
+      "optionB": "Give the parachute to someone else, die, and be remembered by everyone as a national hero"
     },
     {
-      "id": "premium1-038",
-      "optionA": "Have your best friend secretly sleep with your partner and you never find out",
+      "id": "premium1-073",
+      "optionA": "Have your best friend secretly sleep with your partner and never find out",
       "optionB": "Find out and have to stay friends"
     },
     {
-      "id": "premium1-039",
+      "id": "premium1-074",
       "optionA": "Erase your memories of the last 10 years",
       "optionB": "Lose 10 years from the end of your life"
     },
     {
-      "id": "premium1-040",
-      "optionA": "Have stiff, straight legs without knees",
-      "optionB": "Have stiff, straight arms without elbows"
-    },
-    {
-      "id": "premium1-041",
-      "optionA": "Forget all your memories with your friends",
-      "optionB": "Have them forget all their memories with you"
-    },
-    {
-      "id": "premium1-042",
-      "optionA": "Survive one month with no tools in a dangerous slum in a foreign country where you don't speak the language",
+      "id": "premium1-075",
+      "optionA": "Survive one month with no tools in a dangerous slum in a foreign country",
       "optionB": "Survive one month with no tools in the African wilderness with extreme heat and hungry animals"
     },
     {
-      "id": "premium1-043",
+      "id": "premium1-076",
       "optionA": "Have your parents read every message you sent in the last 5 years",
       "optionB": "Have your boss read every message you sent at work"
     },
     {
-      "id": "premium1-044",
+      "id": "premium1-077",
       "optionA": "Have to lick every doorknob you touch",
       "optionB": "Have to sniff every chair before you sit down"
     },
     {
-      "id": "premium1-045",
+      "id": "premium1-078",
       "optionA": "Never be able to wear pants again",
       "optionB": "Never be able to wear shoes again"
     },
     {
-      "id": "premium1-046",
+      "id": "premium1-079",
       "optionA": "Have an AI that runs your life perfectly but you can never say no to it",
       "optionB": "Live a messy life completely on your own"
     },
     {
-      "id": "premium1-047",
+      "id": "premium1-080",
       "optionA": "Be able to talk to animals but they all insult you",
       "optionB": "Understand babies but they only complain"
     },
     {
-      "id": "premium1-048",
+      "id": "premium1-081",
       "optionA": "Travel 100 years into the future and never come back",
       "optionB": "Travel 100 years into the past and never come back"
     },
     {
-      "id": "premium1-049",
+      "id": "premium1-082",
       "optionA": "Be stuck on a 20-hour flight next to a screaming baby",
-      "optionB": "Be stuck on a 20-hour flight next to someone who farts silently every 10 minutes"
+      "optionB": "Be stuck on a 20-hour flight next to someone who silently farts rotten eggs every 10 minutes"
     },
     {
-      "id": "premium1-050",
+      "id": "premium1-083",
       "intro": "Your country decides to conquer the world. After a bloody 5-year war it wins completely: everyone speaks your language, and you're part of the ruling class with lots of benefits.",
       "optionA": "Yes",
       "optionB": "No"
+    },
+    {
+      "id": "premium1-084",
+      "optionA": "Never be able to ride in a vehicle again",
+      "optionB": "Never be able to run again"
+    },
+    {
+      "id": "premium1-085",
+      "optionA": "Never be able to see colors",
+      "optionB": "Never be able to hear music"
+    },
+    {
+      "id": "premium1-086",
+      "optionA": "Find everything you eat disgusting",
+      "optionB": "Feel horrible pain every time you piss"
+    },
+    {
+      "id": "premium1-087",
+      "intro": "No cheating: if you cheat, you die instantly. Would you rather…",
+      "optionA": "Be unable to ever work again and depend financially on others",
+      "optionB": "Work at least 60 hours a week for the rest of your life"
+    },
+    {
+      "id": "premium1-088",
+      "intro": "You're a gladiator about to fight another gladiator. Would you rather…",
+      "optionA": "Fight with a spear and net",
+      "optionB": "Fight with a small sword and a small shield"
+    },
+    {
+      "id": "premium1-089",
+      "optionA": "Never be able to eat anything healthy again, with all the health consequences",
+      "optionB": "Eat only healthy food that never tastes good"
+    },
+    {
+      "id": "premium1-090",
+      "intro": "You can cut off one of your own fingers to live one year longer.",
+      "optionA": "Yes, I would do it",
+      "optionB": "No, I would not"
     }
   ]
 }
