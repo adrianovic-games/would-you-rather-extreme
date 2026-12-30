@@ -6,12 +6,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.wouldyouratherextreme.game.billing.PremiumBilling
 import com.wouldyouratherextreme.game.data.ProgressStore
 import com.wouldyouratherextreme.game.data.QuestionRepository
 import com.wouldyouratherextreme.game.ui.WouldYouRatherExtremeApp
 import com.wouldyouratherextreme.game.ui.theme.WouldYouRatherExtremeTheme
 
 class MainActivity : ComponentActivity() {
+
+    // The real purchase through Google Play. Only in public (release) builds; the test build simulates it.
+    private var billing: PremiumBilling? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // The app is always dark, so keep the status/navigation bar icons light.
@@ -23,16 +28,26 @@ class MainActivity : ComponentActivity() {
         val library = QuestionRepository(assets).loadLibrary()
         // The game's progress is saved on this phone, so the group can continue after closing the app.
         val progress = ProgressStore(applicationContext)
+        if (!BuildConfig.DEBUG) {
+            billing = PremiumBilling(this).also { it.start() }
+        }
         setContent {
             WouldYouRatherExtremeTheme {
                 WouldYouRatherExtremeApp(
                     library = library,
                     progress = progress,
+                    billing = billing,
+                    onBuyPremium = { billing?.buy(this) },
                     // The simulated payment exists only in test (debug) builds, never in a public release.
                     allowTestUnlock = BuildConfig.DEBUG,
                     onExit = { finish() },
                 )
             }
         }
+    }
+
+    override fun onDestroy() {
+        billing?.stop()
+        super.onDestroy()
     }
 }

@@ -31,9 +31,9 @@ import com.wouldyouratherextreme.game.ui.theme.WouldYouRatherExtremeTheme
 /**
  * The Premium page.
  *
- * Real purchases (Google Play Billing) come in a later stage. Until then:
- * - in a public build [onTestUnlock] is null and the unlock button is switched off;
- * - in a test build [onTestUnlock] simulates the purchase, without any payment.
+ * - In a public build, [onBuy] opens Google Play's payment sheet for the local [price];
+ *   [onRestore] asks Google Play again for an earlier purchase; [statusMessage] explains problems.
+ * - In a test build, [onTestUnlock] simulates the purchase, without any payment.
  */
 @Composable
 fun PremiumScreen(
@@ -41,7 +41,12 @@ fun PremiumScreen(
     premiumUnlocked: Boolean,
     onTestUnlock: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    price: String? = null,
+    statusMessage: String? = null,
+    onBuy: (() -> Unit)? = null,
+    onRestore: (() -> Unit)? = null,
 ) {
+    val canBuy = onBuy != null && price != null
     BackHandler(onBack = onBack)
 
     Column(
@@ -82,8 +87,13 @@ fun PremiumScreen(
         }
 
         Button(
-            onClick = { onTestUnlock?.invoke() },
-            enabled = onTestUnlock != null && !premiumUnlocked,
+            onClick = {
+                when {
+                    onTestUnlock != null -> onTestUnlock()
+                    canBuy -> onBuy?.invoke()
+                }
+            },
+            enabled = !premiumUnlocked && (onTestUnlock != null || canBuy),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp)
@@ -94,6 +104,7 @@ fun PremiumScreen(
                 text = when {
                     premiumUnlocked -> "Premium unlocked ✓"
                     onTestUnlock != null -> "Unlock Premium (test)"
+                    canBuy -> "Unlock for $price"
                     else -> "Unlock Premium"
                 },
                 style = MaterialTheme.typography.titleLarge,
@@ -104,7 +115,8 @@ fun PremiumScreen(
             text = when {
                 premiumUnlocked -> "The extra questions are now in the game. Have fun!"
                 onTestUnlock != null -> "Test version: nothing is charged. This button only simulates the purchase."
-                else -> "Preview only. Purchases are not switched on yet."
+                statusMessage != null -> statusMessage
+                else -> "One-time payment through Google Play. No subscription."
             },
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onBackground,
@@ -113,6 +125,14 @@ fun PremiumScreen(
                 .fillMaxWidth()
                 .padding(top = 8.dp),
         )
+        if (!premiumUnlocked && onRestore != null) {
+            TextButton(
+                onClick = onRestore,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            ) {
+                Text(text = "Already bought? Restore purchase", style = MaterialTheme.typography.labelLarge)
+            }
+        }
     }
 }
 

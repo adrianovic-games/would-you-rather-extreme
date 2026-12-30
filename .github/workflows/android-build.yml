@@ -20,6 +20,9 @@ jobs:
     permissions:
       # "write" is needed only so the test APK can be published as a GitHub release (last step).
       contents: write
+    env:
+      # True once the upload key has been added as GitHub secrets (Settings → Secrets and variables → Actions).
+      HAS_RELEASE_KEY: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
 
     steps:
       - name: Check out the code
@@ -67,6 +70,34 @@ jobs:
             --prerelease \
             --title "Test version (latest)" \
             --notes "$NOTES"
+
+      # The file for Google Play: a signed App Bundle (.aab) with the real purchase and no test button.
+      # Download it from the run's "Artifacts" section and upload it in Play Console.
+      - name: Build signed release bundle for Google Play
+        if: env.HAS_RELEASE_KEY == 'true' && github.event_name != 'pull_request'
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-key.jks"
+          export RELEASE_KEYSTORE_PATH="$RUNNER_TEMP/upload-key.jks"
+          ./gradlew bundleRelease --stacktrace
+          rm -f "$RUNNER_TEMP/upload-key.jks"
+
+      - name: Upload release bundle
+        if: env.HAS_RELEASE_KEY == 'true' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-bundle-for-google-play
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+      # Without the secrets, still check that the release version compiles (unsigned, not uploaded).
+      - name: Check that the release version compiles
+        if: env.HAS_RELEASE_KEY != 'true'
+        run: ./gradlew bundleRelease --stacktrace
 
       - name: Upload reports if something failed
         if: failure()

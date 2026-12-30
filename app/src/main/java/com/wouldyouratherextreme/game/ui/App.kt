@@ -10,6 +10,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.wouldyouratherextreme.game.billing.PremiumBilling
 import com.wouldyouratherextreme.game.data.ProgressStore
 import com.wouldyouratherextreme.game.domain.Choice
 import com.wouldyouratherextreme.game.domain.GameSession
@@ -32,6 +33,7 @@ private enum class Screen { AGE_GATE, HOME, GAME, PREMIUM, FINISHED }
  * a proper navigation library can be added later if the app grows.
  *
  * - [library] holds the free and the premium questions.
+ * - [billing] is the real Google Play purchase (null in test builds, which use [allowTestUnlock] instead).
  * - [progress] saves the round (order, position, Premium) on the phone, so the group can continue later.
  * - [allowTestUnlock] is true only in test builds: it lets the Premium page simulate a purchase
  *   without paying, so the extra questions can be tried. Real purchases (Google Play Billing) come later.
@@ -40,6 +42,8 @@ private enum class Screen { AGE_GATE, HOME, GAME, PREMIUM, FINISHED }
 fun WouldYouRatherExtremeApp(
     library: QuestionLibrary,
     progress: ProgressStore,
+    billing: PremiumBilling?,
+    onBuyPremium: () -> Unit,
     allowTestUnlock: Boolean,
     onExit: () -> Unit,
 ) {
@@ -59,12 +63,19 @@ fun WouldYouRatherExtremeApp(
     // Every change (next, back, new round) is saved right away.
     LaunchedEffect(session) { progress.save(session) }
 
-    val unlockForTesting = {
+    val unlockPremium: () -> Unit = unlock@{
+        if (premiumUnlocked) return@unlock
         premiumUnlocked = true
         progress.premiumUnlocked = true
         // Keep the round going: the new questions are added at the end, so a group that already
         // finished the free questions continues directly with question 11.
         session = session.withPool(library.playable(true))
+    }
+
+    // When Google Play confirms the purchase (now, or restored from earlier), unlock Premium.
+    val ownedOnGooglePlay = billing?.owned == true
+    LaunchedEffect(ownedOnGooglePlay) {
+        if (ownedOnGooglePlay) unlockPremium()
     }
 
     val shown = when {
@@ -112,7 +123,11 @@ fun WouldYouRatherExtremeApp(
             Screen.PREMIUM -> PremiumScreen(
                 onBack = { screen = Screen.HOME },
                 premiumUnlocked = premiumUnlocked,
-                onTestUnlock = if (allowTestUnlock) unlockForTesting else null,
+                onTestUnlock = if (allowTestUnlock) unlockPremium else null,
+                price = billing?.price,
+                statusMessage = billing?.message,
+                onBuy = if (billing != null) onBuyPremium else null,
+                onRestore = billing?.let { { it.restore() } },
             )
         }
     }
