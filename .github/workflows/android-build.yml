@@ -81,7 +81,22 @@ jobs:
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
-          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-key.jks"
+          # Ignore spaces or line breaks that slipped in when the secrets were pasted.
+          RELEASE_KEYSTORE_PASSWORD="$(printf '%s' "$RELEASE_KEYSTORE_PASSWORD" | tr -d '[:space:]')"
+          RELEASE_KEY_ALIAS="$(printf '%s' "$RELEASE_KEY_ALIAS" | tr -d '[:space:]')"
+          RELEASE_KEY_PASSWORD="$(printf '%s' "$RELEASE_KEY_PASSWORD" | tr -d '[:space:]')"
+          if ! printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/upload-key.jks"; then
+            echo "::error::The secret RELEASE_KEYSTORE_BASE64 is incomplete or contains extra characters."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload-key.jks" -storepass:env RELEASE_KEYSTORE_PASSWORD -alias "$RELEASE_KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::The key does not open. Check RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS and RELEASE_KEYSTORE_BASE64."
+            exit 1
+          fi
+          if [ "$RELEASE_KEY_PASSWORD" != "$RELEASE_KEYSTORE_PASSWORD" ]; then
+            echo "::error::RELEASE_KEY_PASSWORD must be the same as RELEASE_KEYSTORE_PASSWORD."
+            exit 1
+          fi
           export RELEASE_KEYSTORE_PATH="$RUNNER_TEMP/upload-key.jks"
           ./gradlew bundleRelease --stacktrace
           rm -f "$RUNNER_TEMP/upload-key.jks"
