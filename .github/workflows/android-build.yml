@@ -89,8 +89,21 @@ jobs:
             echo "::error::The secret RELEASE_KEYSTORE_BASE64 is incomplete or contains extra characters."
             exit 1
           fi
+          if ! openssl asn1parse -inform DER -in "$RUNNER_TEMP/upload-key.jks" > /dev/null 2>&1; then
+            echo "::error::RELEASE_KEYSTORE_BASE64 is not a complete key file."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload-key.jks" -storepass:env RELEASE_KEYSTORE_PASSWORD > /dev/null 2>&1; then
+            echo "::error::RELEASE_KEYSTORE_PASSWORD is wrong."
+            if RELEASE_KEY_PASSWORD="$RELEASE_KEY_PASSWORD" keytool -list -keystore "$RUNNER_TEMP/upload-key.jks" -storepass:env RELEASE_KEY_PASSWORD > /dev/null 2>&1; then
+              echo "::error::RELEASE_KEY_PASSWORD is correct."
+            else
+              echo "::error::RELEASE_KEY_PASSWORD is wrong too."
+            fi
+            exit 1
+          fi
           if ! keytool -list -keystore "$RUNNER_TEMP/upload-key.jks" -storepass:env RELEASE_KEYSTORE_PASSWORD -alias "$RELEASE_KEY_ALIAS" > /dev/null 2>&1; then
-            echo "::error::The key does not open. Check RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS and RELEASE_KEYSTORE_BASE64."
+            echo "::error::RELEASE_KEY_ALIAS is wrong. It must be the word upload."
             exit 1
           fi
           if [ "$RELEASE_KEY_PASSWORD" != "$RELEASE_KEYSTORE_PASSWORD" ]; then
