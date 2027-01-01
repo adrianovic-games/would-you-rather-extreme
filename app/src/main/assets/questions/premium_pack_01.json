@@ -55,7 +55,7 @@
     {
       "id": "premium1-011",
       "optionA": "Only be able to giggle during sex instead of talking",
-      "optionB": "Only be able to shout \"Faster, mein Führer!\" during sex"
+      "optionB": "Only be able to commentate during sex like it's a football final"
     },
     {
       "id": "premium1-012",
@@ -99,9 +99,9 @@
     },
     {
       "id": "premium1-020",
-      "intro": "It's 1850, the peak of slavery in a southern US state.",
-      "optionA": "Be a slave owner with no friends",
-      "optionB": "Be a slave with lots of friends who suffers everything slavery brings"
+      "intro": "It's the Middle Ages.",
+      "optionA": "Be a rich king who is secretly hated by everyone",
+      "optionB": "Be a toothless peasant who shares a bed with two pigs but has lots of real friends"
     },
     {
       "id": "premium1-021",
@@ -235,7 +235,7 @@
     },
     {
       "id": "premium1-047",
-      "optionA": "Torture an innocent person for one hour until they die to save 10 strangers",
+      "optionA": "Ruin an innocent person's entire life, and have them know it was you, to save 10 strangers, without anyone ever knowing that you saved them",
       "optionB": "Let the 10 strangers die"
     },
     {
@@ -265,7 +265,7 @@
     },
     {
       "id": "premium1-053",
-      "optionA": "Sleep once with the ugliest person in the world for 1 million",
+      "optionA": "Be married to the most annoying person in the world for 5 years for 1 million",
       "optionB": "Say no"
     },
     {
@@ -275,8 +275,8 @@
     },
     {
       "id": "premium1-055",
-      "optionA": "Cut off your own finger for 500k",
-      "optionB": "Have a doctor cut off your finger for 100k"
+      "optionA": "Forget everything you know up to now",
+      "optionB": "Never be able to make new memories"
     },
     {
       "id": "premium1-056",
@@ -306,8 +306,8 @@
     },
     {
       "id": "premium1-061",
-      "optionA": "Wake up next to a very ugly naked stranger with no memory of last night",
-      "optionB": "Wake up in a forest with pain everywhere and no memory"
+      "optionA": "Wake up in Las Vegas married to a stranger",
+      "optionB": "Wake up in a forest in a chicken costume, with pain everywhere and no idea how you got there"
     },
     {
       "id": "premium1-062",
@@ -455,7 +455,7 @@
     },
     {
       "id": "premium1-090",
-      "intro": "You can cut off one of your own fingers to live one year longer.",
+      "intro": "You can live 10 years longer, but you'll smell like wet dog for the rest of your life.",
       "optionA": "Yes, I would do it",
       "optionB": "No, I would not"
     }
